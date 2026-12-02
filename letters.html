@@ -48,6 +48,14 @@ h1{font-size:clamp(28px,4vw,40px);line-height:1.12;letter-spacing:-.02em;margin:
 .lead{margin:0 0 8px;font-size:17px;color:var(--mut);max-width:72ch}
 .priv{display:flex;gap:8px;align-items:flex-start;margin:6px 0 0;font-size:14.5px;color:var(--mut);max-width:72ch}
 .priv svg{width:18px;height:18px;fill:currentColor;flex:none;margin-top:3px}
+.priv a{color:inherit;font-weight:600}
+.limits{margin:4px 0 0;max-width:72ch;font-size:14.5px;color:var(--mut)}
+.limits summary{padding:9px 0;cursor:pointer;font-weight:600;color:var(--ink)}
+.limits>div{margin:0 0 6px;padding:10px 14px 4px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink)}
+.limits p{margin:0 0 6px}
+.limits ul{margin:0 0 8px;padding-left:20px}
+.limits li{margin:0 0 4px}
+.limits .else{margin:6px 0 8px}
 .draft{display:inline-block;margin:8px 0 0;padding:4px 12px;border-radius:999px;border:1px dashed var(--edge);font-size:14px;font-weight:600}
 .modes{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
 .modes button{min-height:46px;padding:6px 18px;border-radius:999px;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-size:16px}
@@ -132,8 +140,10 @@ var __site=(function(){var BASE="",SELF="letters.html";var web=/^https?:$/.test(
   <section class="band intro"><div class="wrap">
     <h1>Team Letters</h1>
     <div>
-      <p class="lead">Letters that help everyone who sees a child work as one team: our unit, the paediatrician or neurologist, the therapist and the school. Each letter comes with a reply form, so the answer comes back to us. A team sheet lets the family carry the whole team on one page.</p>
+      <p class="lead">Letters that help everyone who sees a child work as one team: the psychiatrist, the paediatrician or neurologist, the therapist and the school. Each letter comes with a reply form, so the answer comes back to you. A team sheet lets the family carry the whole team on one page.</p>
       <p class="priv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21,11C21,16.55 17.16,21.74 12,23C6.84,21.74 3,16.55 3,11V5L12,1L21,5V11M12,21C15.75,20 19,15.54 19,11.22V6.3L12,3.18L5,6.3V11.22C5,15.54 8.25,20 12,21M14.8,11V9.5C14.8,8.1 13.4,7 12,7C10.6,7 9.2,8.1 9.2,9.5V11C8.6,11 8,11.6 8,12.2V15.7C8,16.4 8.6,17 9.2,17H14.7C15.4,17 16,16.4 16,15.8V12.3C16,11.6 15.4,11 14.8,11M13.5,11H10.5V9.5C10.5,8.7 11.2,8.2 12,8.2C12.8,8.2 13.5,8.7 13.5,9.5V11Z"/></svg><span>Nothing about the child is saved on this computer or sent anywhere. The PDF is made here, and you print it or send it yourself. Only your own name and contact can be remembered, if you choose.</span></p>
+<p class="priv scope"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.1,12.5L22.5,13.91L15.97,20.5L12.5,17L13.9,15.59L15.97,17.67L21.1,12.5M11,4A4,4 0 0,1 15,8A4,4 0 0,1 11,12A4,4 0 0,1 7,8A4,4 0 0,1 11,4M11,6A2,2 0 0,0 9,8A2,2 0 0,0 11,10A2,2 0 0,0 13,8A2,2 0 0,0 11,6M11,13C11.68,13 12.5,13.09 13.41,13.26L11.74,14.93L11,14.9C8.03,14.9 4.9,16.36 4.9,17V18.1H11.1L13,20H3V17C3,14.34 8.33,13 11,13Z"/></svg><span>A working aid for trained professionals. You decide; the page does not. Nothing here is advice from St. John&#x27;s about any one person. <a href="about.html#en" target="_blank" rel="noopener">About these tools</a></span></p>
+      <details class="limits" id="limits"><summary>Who this page is for, and what it cannot do</summary><div><p><b>For:</b> Professionals writing to each other about a child they both see, with the family&#x27;s consent.</p><ul class="tight"><li>The letter is yours. It goes out in your name, from your place of work.</li><li>It does not check what you write.</li><li>It is not a St. John&#x27;s document unless a St. John&#x27;s clinician signs it.</li></ul><p class="else"><b>For other jobs:</b> One page for the school: <a href="schoolprescription.html#en" target="_blank" rel="noopener">School Prescription</a>.</p></div></details>
       <p class="draft" id="draft" hidden>Draft: the unit is still checking these pages.</p>
       <div class="modes" role="group" aria-label="What would you like to do?">
         <button type="button" id="m-write" data-mode="write" aria-pressed="true">Write a letter</button>
@@ -160,6 +170,7 @@ var __site=(function(){var BASE="",SELF="letters.html";var web=/^https?:$/.test(
 
 <footer class="band foot"><div class="wrap">
   <div>
+    <p><a href="about.html#en" target="_blank" rel="noopener">About these tools</a>: what they are, what they are not, and who answers for what.</p>
     <p>Prepared by the Child and Adolescent Psychiatry Unit, Department of Psychiatry, St. John's Medical College, Bengaluru, and the Teenagers and Young Adults with Autism Services, St. John's Research Institute.</p>
     <p><a href="whatworks.html" target="_blank" rel="noopener">What Works for Me</a> (a one-page sheet the family can bring to any appointment) · <a id="home" href="index.html" target="_blank" rel="noopener">All professional tools</a></p>
   </div>
@@ -218,12 +229,12 @@ const SROWS=['Learning in class','Attention and staying on task','Following inst
 const PROG=['Not yet','Some progress','Achieved'];
 
 /* ---- state: the child's details live only in this page; your own details can be remembered */
-const ME0=()=>({name:'',role:'',unit1:'Child and Adolescent Psychiatry Unit, Department of Psychiatry',unit2:"St. John's Medical College, Bengaluru",contact:'',reg:'',keep:false});
+const ME0=()=>({name:'',role:'',unit1:'',unit2:'',contact:'',reg:'',keep:false});   /* 2 Dec 2026: the sender's unit and hospital start empty; they used to start as ours, so a letter from anywhere went out under our name */
 const CH0=()=>({name:'',age:'',sex:[],uhid:'',parent:'',dx:'',meds:'',hist:'',help:[],helpx:''});
 const LT0=()=>({ref:{to:[],toName:'',urg:['Routine'],reasons:[],details:'',qs:''},
   school:{to:['The Class Teacher'],school:'',grade:'',consent:false,purpose:[],supports:[],helps:'',upsets:'',smeds:''},
   ther:{to:[],toName:'',purpose:[],areas:[],goals:'',freq:''},
-  team:{rows:[{role:'Child psychiatrist',name:'',place:"St. John's Medical College",phone:''},{role:'',name:'',place:'',phone:''}],plan:'',goals:''},
+  team:{rows:[{role:'Child psychiatrist',name:'',place:'',phone:''},{role:'',name:'',place:'',phone:''}],plan:'',goals:''},
   blank:{forms:['Reply from a doctor','School report for the doctor','Therapy update for the doctor']},
   hand:{to:[],toName:'',why:[],summary:'',works:'',notworks:'',goals:'',pending:'',risks:'',others:'',fam:[]},
   presc:{toName:'',med:'',when:'',seen:[],words:'',qs:''}});
@@ -248,9 +259,9 @@ function adds(target,label,opts){const id='a'+(++uid);   /* chips that add a lin
   return `<div class="q"><p class="ql" id="${id}">${esc(label)}</p><div class="chips" role="group" aria-labelledby="${id}">${opts.map(x=>`<button type="button" class="chip add" data-add="${target}" data-v="${esc(x)}">${svg(IC.plus)}<span>${esc(x)}</span></button>`).join('')}</div></div>`;}
 const fs=(h,inner,hint)=>`<section class="fs"><h2>${esc(h)}</h2>${hint?`<p class="hint">${esc(hint)}</p>`:''}${inner}</section>`;
 function meBlock(){return fs('You',`<div class="grid2">${tx('me.name','Your name',{ph:'Dr. ...',max:80})}${tx('me.role','Designation',{ph:'For example: Assistant Professor',max:80})}</div>`
-  +tx('me.unit1','Unit',{max:120})+tx('me.unit2','Hospital',{max:120})
+  +tx('me.unit1','Unit',{ph:'Your unit or department',max:120})+tx('me.unit2','Hospital',{ph:'Your hospital, clinic or centre, and the town',max:120})
   +`<div class="grid2">${tx('me.contact','Phone or email for replies',{max:80})}${tx('me.reg','Medical registration number (optional)',{max:40})}</div>`
-  +`<label class="check"><input type="checkbox" id="keep-me"${ME.keep?' checked':''}><span>Remember my details on this computer</span></label>`,'Printed at the foot of each letter and on the reply forms.');}
+  +`<label class="check"><input type="checkbox" id="keep-me"${ME.keep?' checked':''}><span>Remember my details on this computer</span></label>`,'Your own name and place of work. They print at the top and the foot of each letter and on the reply forms. The letter goes out in your name.');}
 function childBlock(){return fs('The child',`<div class="grid2">${tx('ch.name',"Child's name",{max:60})}${tx('ch.age','Age',{ph:'For example: 8 years',max:30})}</div>`
   +chips('ch.sex','Boy or girl (optional)',OPT.sex,true)
   +`<div class="grid2">${tx('ch.uhid','Hospital number (UHID)',{max:30})}${tx('ch.parent','Parent or carer, and phone',{max:80})}</div>`
@@ -331,7 +342,7 @@ $('form').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName===
 document.querySelector('.modes').addEventListener('click',e=>{const b=e.target.closest('[data-mode]');if(!b)return;MODE=b.dataset.mode;render();});
 /* what must be there before a letter can be made */
 function needs(){if(MODE==='reply')return '';if(KIND==='blank'||KIND==='team')return KIND==='team'&&!CH.name.trim()?'Add the child’s name.':'';
-  const m=[];if(!CH.name.trim())m.push('the child’s name');if(!ME.name.trim())m.push('your name');
+  const m=[];if(!CH.name.trim())m.push('the child’s name');if(!ME.name.trim())m.push('your name');if(!ME.unit2.trim())m.push('your hospital, clinic or centre');
   if(KIND==='ref'&&!LT.ref.to.length)m.push('who the referral is to');if(KIND==='ther'&&!LT.ther.to.length)m.push('who the letter is to');
   if(KIND==='hand'&&!LT.hand.to.length)m.push('who care is handed over to');if(KIND==='presc'&&!LT.presc.seen.length&&!LT.presc.words.trim())m.push('what you have seen');
   let t=m.length?'Add '+m.join(', ').replace(/, ([^,]*)$/,' and $1')+'.':'';
@@ -378,7 +389,7 @@ Doc.prototype.boxes=function(label,opts,on,s){s=s||10;const c=this.c,z=s*1.05;c.
   T(c,label,M0,this.y+s*.95,{s,b:1,w:192});let x=M0+200;for(const o of opts){c.font=fnt({},s);const w=z+4+c.measureText(o).width;if(x+w>M1){x=M0+200;this.y+=s*1.5;this.need(s*1.5);}
     tickBox(this.c,x,this.y+s*.05,z,on===o);T(this.c,o,x+z+4,this.y+s*.95,{s});x+=w+12;}this.y+=s*1.75;return this;};
 Doc.prototype.table=function(heads,widths,rows,o){o=o||{};const s=o.s||9.5,c=this.c,lh=s*1.3,pad=4,X=[M0];widths.forEach(w=>X.push(X[X.length-1]+w*MW));
-  const hdr=()=>{const h=lh+pad*2;this.need(h+lh*2);c.fillStyle='#eef1f6';c.fillRect(M0,this.y,MW,h);heads.forEach((t,j)=>T(this.c,t,X[j]+pad,this.y+pad+s*.95,{s,b:1,w:X[j+1]-X[j]-pad*2}));
+  const hdr=()=>{const h=lh+pad*2;this.need(h+lh*2);const c=this.c;c.fillStyle='#eef1f6';c.fillRect(M0,this.y,MW,h);heads.forEach((t,j)=>T(this.c,t,X[j]+pad,this.y+pad+s*.95,{s,b:1,w:X[j+1]-X[j]-pad*2}));
     Ln(this.c,M0,this.y,M1,this.y,.6,'#606060');Ln(this.c,M0,this.y+h,M1,this.y+h,.6,'#606060');this.y+=h;};
   hdr();for(const r of rows){c.font=fnt({},s);const cells=r.map((t,j)=>wrap(c,t||'',X[j+1]-X[j]-pad*2));const h=Math.max(o.minH||0,Math.max(1,...cells.map(x=>x.length))*lh+pad*2);
     if(this.y+h>BOT){this.newPage();hdr();}
@@ -386,11 +397,13 @@ Doc.prototype.table=function(heads,widths,rows,o){o=o||{};const s=o.s||9.5,c=thi
     Ln(this.c,M0,this.y+h,M1,this.y+h,.5,'#909090');X.forEach(x=>Ln(this.c,x,this.y,x,this.y+h,.5,'#909090'));this.y+=h;}
   this.y+=s*.8;return this;};
 function draftNote(c){if(!REVIEWED)T(c,'Draft: the unit is still checking these pages.',M1,28,{s:7,b:1,a:'right',col:'#444444'});}
-/* the letterhead: logo, unit and hospital, the date; later pages carry a short line instead */
+/* the letterhead: the sender's unit and hospital, the date; later pages carry a short line instead. The St. John's logo is drawn only
+   when the hospital line names St. John's Medical College (2 Dec 2026): on anyone else's letter it would say the letter is ours. */
+const OURS=()=>/st\.?\s*john[’']?s\s+(medical\s+college|research\s+institute|national\s+academy)/i.test(ME.unit2||'');
 function letterhead(c,n,title){draftNote(c);
   if(n>1){T(c,(title||'')+(CH.name?': '+CH.name:'')+' (continued)',M0,42,{s:8,i:1,col:'#444444',w:MW});Ln(c,M0,50,M1,50,.5,'#999999');return 66;}
-  if(LOGOIM)c.drawImage(LOGOIM,M0,34,40,40);
-  T(c,ME.unit1||'',M0+50,48,{s:10.5,b:1,w:MW-50-130});T(c,ME.unit2||'',M0+50,62,{s:9.5,col:'#333333',w:MW-50-130});
+  const ours=LOGOIM&&OURS(),x=M0+(ours?50:0);if(ours)c.drawImage(LOGOIM,M0,34,40,40);
+  T(c,ME.unit1||'',x,48,{s:10.5,b:1,w:M1-x-130});T(c,ME.unit2||'',x,62,{s:9.5,col:'#333333',w:M1-x-130});
   T(c,fdl(Date.now()),M1,62,{s:9.5,a:'right'});Ln(c,M0,84,M1,84,.8,'#555555');return 104;}
 function signOff(d){d.gap(4).lines('Yours sincerely,',{after:30});d.need(80);
   const b=[[ME.name,1],[ME.role,0],[ME.unit1,0],[ME.unit2,0],[ME.reg?'Registration no. '+ME.reg:'',0],[ME.contact?'Contact: '+ME.contact:'',0]].filter(x=>x[0]&&x[0].trim());
@@ -513,7 +526,7 @@ function pagesNow(){
   if(KIND==='presc')return letterDoc(prescLetter,'Note to the prescriber').concat(replyDoc('doc',false));
   const map={'Reply from a doctor':'doc','School report for the doctor':'school','Therapy update for the doctor':'ther'};
   return LT.blank.forms.flatMap(f=>replyDoc(map[f],false));}
-function footer(pages){pages.forEach((g,i)=>{const c=g.c;T(c,'Made with Team Letters, '+(ME.unit1||'Child and Adolescent Psychiatry Unit')+', '+(ME.unit2||"St. John's Medical College"),M0,PH-30,{s:7,i:1,col:'#555555',w:MW-50});
+function footer(pages){pages.forEach((g,i)=>{const c=g.c;T(c,'This letter comes from the person who signed it, not from the makers of the tool.',M0,PH-39.5,{s:7,b:1,col:'#333333',w:MW-50});T(c,"Made with Team Letters, a working aid from the Child and Adolescent Psychiatry Unit, St. John's Medical College, Bengaluru",M0,PH-30,{s:7,i:1,col:'#555555',w:MW-50});
   if(pages.length>1)T(c,(i+1)+' / '+pages.length,M1,PH-30,{s:8,a:'right'});});return pages;}
 async function fontsReady(){const FM={kn:'"Noto Sans Kannada"',hi:'"Noto Sans Devanagari"',bn:'"Noto Sans Bengali"',ml:'"Noto Sans Malayalam"',ta:'"Noto Sans Tamil"',te:'"Noto Sans Telugu"'},SM={kn:'ಕನ್ನಡ',hi:'हिन्दी',bn:'বাংলা',ml:'മലയാളം',ta:'தமிழ்',te:'తెలుగు'},RX={kn:/[ಀ-೿]/,hi:/[ऀ-ॿ]/,bn:/[ঀ-৿]/,ml:/[ഀ-ൿ]/,ta:/[஀-௿]/,te:/[ఀ-౿]/},jobs=[];
   let typed='';try{typed=JSON.stringify([ME,CH,LT,RP]);}catch(_){}
