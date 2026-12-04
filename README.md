@@ -1,0 +1,85 @@
+# Department Without Walls
+
+A psychiatry residency toolkit for MD and DNB residents: an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.11, a draft for review.
+
+Case Studio, the psychotherapy log, the planner and the session formats follow the IPS and IToP consensus documents on the psychiatry history and diagnostic formulation, the mental state examination, psychotherapy training and faculty mentorship, and the IPS Task Force guidelines for PG training (2013). Sources are listed on the About page.
+
+## What is in it
+
+| File | Tool |
+| --- | --- |
+| index.html | Home: the front desk (What did you see today?), the Today dashboard, the nine-room floor plan, a quick start, the IToP programme and reading shelf |
+| labs.html | Skills Lab: clinical judgment cases in parts, hard conversations, therapy micro-skills, a ward morning, one patient over a year, prescribing reasoning, research in miniature (a practice dataset with planted errors) and language and culture. All fictional |
+| seen.html | Seen today: a five-minute learning loop for 62 common presentations with Support, Core and Challenge views; a two-question debrief; a log of what has and has not been seen; A focused week (nine one-week plans); Before your first (twelve rehearsals) |
+| planner.html | My 36 Months: every residency deadline worked back from the exam, busy-week warnings, plans for the weeks ahead (first 90 days, from today, final 100 days, next sitting) and the training map |
+| thesis.html | Thesis Navigator: stages, feasibility check, sample size, protocol builder with Word export, ethics checklist, recruitment tracker, test chooser, thesis to paper, Thesis Clinic form |
+| academics.html | Seminar in a Box: a 36-month academic calendar with 96 seminar kits, 33 journal clubs, 30 case conference guides and 18 skills sessions; session plans including grand rounds; a presentation countdown |
+| cases.html | Case Studio: case record, formulation, presentations and on-call, long-case timer, viva practice, mock exam rubric, psychotherapy log |
+| atlas.html | Past Paper Atlas: question bank tagged to the 53 NMC topics, charts, mock papers, answer-writing practice with an answer notebook, CSV import and export |
+| postings.html | Posting guides: what to see, do and finish in each of 13 postings, with tick lists and a plan B when a college lacks the posting |
+| practice.html | Practice toolkit (the duty room): twelve note templates, one fictional case written four ways, describing what you saw, a call and a referral builder, a clinical timeline, letters, and a list of every template |
+| record.html | My record: a quarterly summary sorted by the NMC appraisal areas, the syllabus map, an activity log and a residency portfolio in one Word file |
+| teachers.html | For teachers: a facilitator guide for every kit, a roster with names, NMC quarterly appraisal, thesis supervision with a first-time guide pack, mentoring, feedback, a resident who needs support, department self-check, and a contribution form |
+| about.html | Safeguards, data backup, questions and sources |
+| config.js | The one file to edit between releases: version, where error reports go, Open Clinic dates, and who drafted and reviewed each part |
+| styles.css, core.js | Shared design and helpers |
+| clinical.js | Viva cards, reasoning cases, phenomenology pairs and the list of clinical presentations (edit clinical content here) |
+| shell.js | Floor plan menu, search, light and dark switch, syllabus tracker, spaced review |
+| learn.js | Why a question was missed, Support and Challenge views, focused-week plans, a heavy week and the private early signals |
+| catchup.js, thesis2.js, cases2.js, postings.js, record.js, teachers.js, seen.js | Plans and the college profile; design chooser and Troubleshooting; reasoning cases, phenomenology lab and therapy formulations; posting guides; My record; the teachers' page; Seen today, feedback and the meeting sheet; the practice toolkit (practice.js) |
+| manifest.json, sw.js, icon-192.png, icon-512.png | Lets the site be added to a phone's home screen and used offline |
+| stjohns.png, itop.png | The St. John's Medical College and IToP logos, shown on every page |
+| fonts (a folder) | The Barlow typeface, six files and its licence (SIL Open Font License). Upload the folder as it is. The site then asks no other server for anything |
+| curriculum.js | The calendar and all session kits (edit content here) |
+
+New in 0.11: labs.js (the Skills Lab), guides.js (Teaching as a resident in the Seminar hall; Things nobody tells you and When the training is the hard part in Seen today; After residency in the Planning office) and passport.js (the competency passport in My record).
+
+## Putting it online with GitHub Pages
+
+1. Create a new public repository and upload every file in this folder, and the fonts folder inside it, keeping the names as they are.
+2. In the repository, open Settings, then Pages. Under "Build and deployment", choose "Deploy from a branch", pick the main branch and the root folder, and save.
+3. The site appears at https://your-user-name.github.io/repository-name/ after a minute or two.
+
+## Data and privacy
+
+There is no server and no login. Everything a resident types is stored in their own browser (localStorage) on that device. The About page has backup and restore.
+
+No page loads anything from another website. Scripts, styles, the typeface and images all come from this folder, and this was checked page by page before release. Keep it that way: do not add analytics, web fonts from another server or embedded videos without saying so on the About page.
+
+## Recording a review
+
+Every kit, case and guide shows "Drafted by", "Reviewed by" and a date. Review is in two tiers. Parts that state clinical facts, rules or law, or that speak to a resident in difficulty, show "Not yet checked by a teacher" and are reviewed first. The rest, which is structure, shows "Awaiting faculty review". The 62 answer cards carry a "Draft key points" label wherever they appear, until a reviewer is recorded under the key cards. To record a reviewer, open config.js and add a line under credits, for example:
+
+    's82': { a: 'Dr A. Author, College', r: 'Dr R. Reviewer, College', d: '2027-01-15' },
+
+The keys are listed at the top of that file.
+
+If the site is released more widely before the answer cards are reviewed, set withhold to true in config.js. The key points on the 62 cards then stay hidden, with a line saying why, until cards has a reviewer. To receive error reports by email or through an online form, fill in feedback in the same file. To announce the Open Clinic, fill in clinic.
+
+## Whose device
+
+On a first visit the toolkit asks whether the device is the reader's own. If it is, their work is kept in that browser. If it is shared, or until they answer, their work lasts only until the tab closes. The setting can be changed under Your data on the About page.
+
+## Editing content
+
+Session kits live in curriculum.js. Each seminar has a month, a paper, NMC topic numbers, objectives, readings, discussion questions, viva questions and a practice question. Keep the structure and the tools will pick up changes.
+
+## Using it as an app
+
+On GitHub Pages the site can be installed: open it on a phone, open the browser menu and choose "Add to Home screen". It then works offline.
+
+## Releasing a new version
+
+GitHub Pages lets a browser keep each file for ten minutes. If the page and its scripts come from different releases in that window, some tools stop working. Each page therefore asks for its scripts and styles with the version in the link (for example core.js?v=0.10). For every release:
+
+1. In config.js, change version and updated.
+2. In sw.js, change V on the second line to the same version.
+3. In all twelve pages, replace ?v= and the old version with ?v= and the new one (a find and replace across the .html files).
+4. Add a "What changed in version" entry on the About page, and list any corrected fact under Corrections there.
+5. Upload every file. The two scripts that the search loads later take the version from config.js on their own.
+
+## Before a wider release
+
+- Remove the line `<meta name="robots" content="noindex">` from every page, so search engines can list the site.
+- Set draft to false in config.js only when reviewers have checked the release. This removes the draft line at the top of every page.
+- If the answer cards are still unreviewed, set withhold to true in config.js.
