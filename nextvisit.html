@@ -121,7 +121,7 @@ var __site=(function(){var BASE="",SELF="nextvisit.html";var web=/^https?:$/.tes
     <nav class="homebar inslip" aria-label="All professional tools"><a class="homelink" id="hometop" href="index.html" target="_blank" rel="noopener"><span class="hm" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M10,20V14H14V20H19V12H22L12,3L2,12H5V20H10Z"/></svg></span><span class="hl">All professional tools</span></a></nav>
     <div class="brand"><img id="logo" alt="St. John's Medical College logo" width="52" height="52"><p class="unit"><b>Child and Adolescent Psychiatry Unit, Department of Psychiatry</b><br>St. John's Medical College, Bengaluru<br>Teenagers and Young Adults with Autism Services, St. John's Research Institute</p></div>
     <h1>Next visit slip</h1>
-    <p class="lede" id="lede">Fill this in at the end of the consultation and hand the family the slip in their language. <b>An example is filled in.</b> Press New slip to start. Nothing you type is saved.</p>
+    <p class="lede" id="lede">Fill this in at the end of the consultation and hand the family the slip in their language. Nothing you type is saved; New slip clears it.</p>
 
     <section class="blk"><h2>Family's language</h2><div class="seg" id="lang" role="group" aria-label="Slip language"></div></section>
 
@@ -188,6 +188,7 @@ var __site=(function(){var BASE="",SELF="nextvisit.html";var web=/^https?:$/.tes
       <button type="button" class="btn" id="a-print" hidden>Print</button>
       <button type="button" class="btn" id="a-wa">Copy for WhatsApp</button>
       <button type="button" class="btn" id="a-new">New slip</button>
+      <button type="button" class="btn" id="a-ex">Show an example</button>
     </div>
     <p class="msg" id="amsg" aria-live="polite"></p>
     <textarea id="watext" hidden aria-label="WhatsApp text"></textarea>
@@ -300,7 +301,11 @@ const plural=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
 /* ---------- state ---------- */
 const fresh=()=>({lang:S.deflang||'en',name:'',uhid:'',pick:'1m',date:'',tod:'any',bring:new Set(['file','meds']),blood:new Set(),other:new Set(),otest:'',twhen:'before',home:new Set(['asWritten','enough']),note:'',soon:new Set(['side','worse']),tele:false,tools:new Set()});
 const example=()=>({...fresh(),lang:'kn',name:'Aarav (example)',uhid:'',pick:'1m',bring:new Set(['file','meds','beh','teacher']),blood:new Set(['cbc','lft','lipid','fbs','prl']),home:new Set(['asWritten','enough','diary']),soon:new Set(['side','worse']),tools:new Set(['wwfm','ben'])});
-let st=example(),isExample=true;
+/* 4 Dec 2026 (a review; SC: "go ahead"): the slip opens empty. The example, with made-up tests ticked, comes only from its button,
+   and it cannot be saved, printed or copied: a doctor who typed a real name over it would otherwise hand over its tests. */
+let st=fresh(),isExample=false;
+const EXMSG='This is the made-up example. It cannot be saved, printed or copied. Press New slip to write one for a child.';
+const blocked=()=>{if(!isExample)return false;msg(EXMSG,true);return true;};
 
 /* ---------- build the form ---------- */
 $('app').innerHTML=$('shell').textContent;
@@ -329,7 +334,7 @@ function sync(){
   $('doctor').value=S.doctor||'';$('hours').value=S.hours||'';$('phone').value=S.phone||'';
   $('hols').innerHTML=S.holidays.slice().sort().map(h=>`<span class="hol">${esc(shortEn(parse(h)))}<button type="button" data-h="${h}" aria-label="Remove ${esc(h)}">×</button></span>`).join('');
   $('extag').hidden=!isExample;
-  $('lede').innerHTML=isExample?'Fill this in at the end of the consultation and hand the family the slip in their language. <b>An example is filled in.</b> Press New slip to start. Nothing you type is saved.':'Fill this in at the end of the consultation and hand the family the slip in their language. Nothing you type is saved; New slip clears it.';
+  $('lede').innerHTML=isExample?'<b>This is a made-up example.</b> It cannot be saved, printed or copied. Press New slip to write one for a child.':'Fill this in at the end of the consultation and hand the family the slip in their language. Nothing you type is saved; New slip clears it.';
   showDate();showAuto();
 }
 function showDate(){
@@ -353,7 +358,7 @@ function showAuto(){
 }
 
 /* ---------- events ---------- */
-const touched=()=>{};
+const touched=()=>{if(isExample)msg('You are changing the example. It cannot be saved. Press New slip to start a slip for a child.',true);};
 const toggle=(set,k)=>{set.has(k)?set.delete(k):set.add(k);};
 const onChips=(id,fn)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;fn(b.dataset.k);touched();sync();redraw();});
 onChips('lang',k=>{st.lang=k;});
@@ -378,6 +383,7 @@ $('phone').addEventListener('input',e=>{S.phone=e.target.value;saveS();redraw();
 $('holadd').onclick=()=>{const v=$('holin').value;if(v&&!S.holidays.includes(v)){S.holidays.push(v);S.holidays.sort();saveS();}$('holin').value='';sync();redraw();};
 $('hols').addEventListener('click',e=>{const b=e.target.closest('button[data-h]');if(!b)return;S.holidays=S.holidays.filter(h=>h!==b.dataset.h);saveS();sync();redraw();});
 $('a-new').onclick=()=>{st=fresh();isExample=false;$('watext').hidden=true;msg('');sync();redraw();window.scrollTo({top:0});$('cname').focus({preventScroll:true});};
+$('a-ex').onclick=()=>{st=example();isExample=true;$('watext').hidden=true;sync();redraw();msg(EXMSG,true);};
 
 /* ---------- drawing the slip ---------- */
 const Wd=1240,Hd=1754,M=80,TW=Wd-2*M,FOOT=112;
@@ -514,7 +520,7 @@ async function draw(){
   render(x,s,true);overflow=h>LIMIT;
   /* an overfull slip runs into its own footer, so it cannot be saved or printed until it fits (1 Dec 2026) */
   for(const id of ['a-pdf','a-png','a-print'])$(id).disabled=overflow;
-  if(overflow)msg('This is too much for one slip. Untick a few items. It can be saved once it fits.',true);else if($('amsg').dataset.warn)msg('');
+  if(overflow)msg('This is too much for one slip. Untick a few items. It can be saved once it fits.',true);else if(isExample)msg(EXMSG,true);else if($('amsg').dataset.warn)msg('');
 }
 let rq=0;const redraw=()=>{cancelAnimationFrame(rq);rq=requestAnimationFrame(draw);};
 
@@ -545,9 +551,9 @@ async function saveFile(name,blob,done){
   if(!framed){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},2000);done('Saved to your downloads.');return;}
   done('Saving is not available in this view. Use Copy for WhatsApp instead.');
 }
-$('a-pdf').onclick=async()=>{await draw();try{const jb=await canvasBlob('image/jpeg');await saveFile(fileBase()+'.pdf',pdfFromJpeg(new Uint8Array(await jb.arrayBuffer()),Wd,Hd,419.53,595.28),t=>msg(t));}catch(_){msg('Could not make the PDF here.',true);}};
-$('a-png').onclick=async()=>{await draw();try{await saveFile(fileBase()+'.png',await canvasBlob('image/png'),t=>msg(t));}catch(_){msg('Could not make the image here.',true);}};
-$('a-print').onclick=async()=>{await draw();$('printarea').innerHTML=`<img src="${$('slipc').toDataURL('image/png')}" alt="Next visit slip">`;document.body.classList.add('printing');window.print();};
+$('a-pdf').onclick=async()=>{if(blocked())return;await draw();try{const jb=await canvasBlob('image/jpeg');await saveFile(fileBase()+'.pdf',pdfFromJpeg(new Uint8Array(await jb.arrayBuffer()),Wd,Hd,419.53,595.28),t=>msg(t));}catch(_){msg('Could not make the PDF here.',true);}};
+$('a-png').onclick=async()=>{if(blocked())return;await draw();try{await saveFile(fileBase()+'.png',await canvasBlob('image/png'),t=>msg(t));}catch(_){msg('Could not make the image here.',true);}};
+$('a-print').onclick=async()=>{if(blocked())return;await draw();$('printarea').innerHTML=`<img src="${$('slipc').toDataURL('image/png')}" alt="Next visit slip">`;document.body.classList.add('printing');window.print();};
 window.addEventListener('afterprint',()=>document.body.classList.remove('printing'));
 function waText(){
   const L=T[st.lang],E=T.en,two=st.lang!=='en',t=target(),out=[];
@@ -572,6 +578,7 @@ function waText(){
   return out.join('\n');
 }
 $('a-wa').onclick=()=>{
+  if(blocked())return;
   const t=waText(),fall=()=>{const a=$('watext');a.value=t;a.hidden=false;a.focus();a.select();msg('Copy this text, then paste it into WhatsApp.');};
   try{navigator.clipboard.writeText(t).then(()=>{$('watext').hidden=true;msg('Copied. Paste it into WhatsApp.');},fall);}catch(_){fall();}
 };
